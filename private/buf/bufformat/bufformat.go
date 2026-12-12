@@ -136,6 +136,7 @@ func FormatFile(dest io.Writer, file *ast.File) error {
 	if err != nil {
 		return err
 	}
+	out = orderServicesBeforeTypes(out, file)
 	_, err = io.WriteString(dest, out)
 	return err
 }

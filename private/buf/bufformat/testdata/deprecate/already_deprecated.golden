@@ -6,6 +6,33 @@ option cc_enable_arenas = true;
 // File already has deprecated option - should not add duplicate.
 option deprecated = true;
 
+// Service already deprecated - should not add duplicate.
+service AlreadyDeprecatedService {
+  option deprecated = true;
+  rpc GetData(AlreadyDeprecatedMessage) returns (AlreadyDeprecatedMessage) {
+    option deprecated = true;
+  }
+}
+
+// Service with other methods to test method deprecation.
+service ServiceWithMethods {
+  option deprecated = true;
+  // Method already deprecated - should not add duplicate.
+  rpc AlreadyDeprecatedMethod(AlreadyDeprecatedMessage) returns (AlreadyDeprecatedMessage) {
+    option deprecated = true;
+  }
+  // Method with other options but not deprecated - should add deprecated.
+  rpc MethodWithOtherOptions(AlreadyDeprecatedMessage) returns (AlreadyDeprecatedMessage) {
+    option deprecated = true;
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Method with deprecated and other options - should not add duplicate.
+  rpc MethodWithDeprecatedAndOtherOptions(AlreadyDeprecatedMessage) returns (AlreadyDeprecatedMessage) {
+    option deprecated = true;
+    option idempotency_level = IDEMPOTENT;
+  }
+}
+
 // Message already deprecated - should not add duplicate.
 message AlreadyDeprecatedMessage {
   option deprecated = true;
@@ -83,31 +110,4 @@ enum EnumWithValues {
     deprecated = true,
     debug_redact = true
   ];
-}
-
-// Service already deprecated - should not add duplicate.
-service AlreadyDeprecatedService {
-  option deprecated = true;
-  rpc GetData(AlreadyDeprecatedMessage) returns (AlreadyDeprecatedMessage) {
-    option deprecated = true;
-  }
-}
-
-// Service with other methods to test method deprecation.
-service ServiceWithMethods {
-  option deprecated = true;
-  // Method already deprecated - should not add duplicate.
-  rpc AlreadyDeprecatedMethod(AlreadyDeprecatedMessage) returns (AlreadyDeprecatedMessage) {
-    option deprecated = true;
-  }
-  // Method with other options but not deprecated - should add deprecated.
-  rpc MethodWithOtherOptions(AlreadyDeprecatedMessage) returns (AlreadyDeprecatedMessage) {
-    option deprecated = true;
-    option idempotency_level = IDEMPOTENT;
-  }
-  // Method with deprecated and other options - should not add duplicate.
-  rpc MethodWithDeprecatedAndOtherOptions(AlreadyDeprecatedMessage) returns (AlreadyDeprecatedMessage) {
-    option deprecated = true;
-    option idempotency_level = IDEMPOTENT;
-  }
 }

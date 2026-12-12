@@ -1,7 +1,5 @@
 syntax = "proto3";
 
-message Message {}
-
 service Foo {
   rpc One(Message) returns (Message) {
     /* C-style comment in the middle */
@@ -15,3 +13,5 @@ service Foo {
 
   // Leading comment on '}'.
 }
+
+message Message {}

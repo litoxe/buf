@@ -1,0 +1,38 @@
+// File header comment.
+syntax = "proto3";
+
+package serviceorder.v1;
+
+import "google/protobuf/empty.proto";
+import "custom.proto";
+
+option java_multiple_files = true;
+option go_package = "example.com/serviceorder/v1;serviceorderv1";
+
+// FirstMessage is declared before any service.
+message FirstMessage {
+  string name = 1;
+}
+
+// AlphaService is the first service.
+service AlphaService {
+  // Get fetches a message.
+  rpc Get(FirstMessage) returns (google.protobuf.Empty);
+}
+
+// Kind is declared between the services.
+enum Kind {
+  KIND_UNSPECIFIED = 0;
+}
+
+// BetaService is the second service.
+service BetaService {
+  rpc List(FirstMessage) returns (google.protobuf.Empty);
+}
+
+// LastMessage is declared after the services.
+message LastMessage {
+  Kind kind = 1;
+}
+
+// Trailing file comment.

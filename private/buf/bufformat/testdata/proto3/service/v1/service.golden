@@ -1,7 +1,5 @@
 syntax = "proto3";
 
-message Message {}
-
 // Ping is an example service.
 service /* Before Ping comment */ Ping /* After Ping comment */ { // Trailing comment on '{'
   // This service is deprecated.
@@ -18,3 +16,5 @@ service /* Before Ping comment */ Ping /* After Ping comment */ { // Trailing co
   // The Streamer method is bidirectional.
   rpc Streamer( /* Client-side streaming */ stream Message) returns (stream /* Server-side streaming */ Message);
 }
+
+message Message {}

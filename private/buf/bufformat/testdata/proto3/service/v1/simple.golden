@@ -1,7 +1,5 @@
 syntax = "proto3";
 
-message Message {}
-
 service Ping {
   option deprecated = true;
 
@@ -9,3 +7,5 @@ service Ping {
     option deprecated = true;
   }
 }
+
+message Message {}

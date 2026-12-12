@@ -2,6 +2,25 @@ syntax = "proto2";
 
 import "custom.proto";
 
+// Leading comment on FooService.
+service FooService {
+  // Trailing comment on FooService.
+
+  // Leading comment on deprecated.
+  option deprecated = true;
+
+  // Leading comment on Foo.
+  rpc Foo(Foo) returns (Foo) {
+    // Trailing comment on Foo.
+
+    // Leading comment on deprecated.
+    option deprecated = true;
+
+    // Leading comment on idempotency_level.
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
 // Leading comment on Foo.
 message Foo {
   // Trailing comment on Foo.
@@ -113,23 +132,4 @@ extend Foo {
 
   // Leading comment on additional.
   optional string additional = 5;
-}
-
-// Leading comment on FooService.
-service FooService {
-  // Trailing comment on FooService.
-
-  // Leading comment on deprecated.
-  option deprecated = true;
-
-  // Leading comment on Foo.
-  rpc Foo(Foo) returns (Foo) {
-    // Trailing comment on Foo.
-
-    // Leading comment on deprecated.
-    option deprecated = true;
-
-    // Leading comment on idempotency_level.
-    option idempotency_level = NO_SIDE_EFFECTS;
-  }
 }

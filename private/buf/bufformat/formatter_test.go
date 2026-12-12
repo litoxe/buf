@@ -68,6 +68,7 @@ func testFormatProto3(t *testing.T) {
 	testFormatNoDiff(t, "testdata/proto3/oneof/v1")
 	testFormatNoDiff(t, "testdata/proto3/range/v1")
 	testFormatNoDiff(t, "testdata/proto3/service/v1")
+	testFormatNoDiff(t, "testdata/proto3/serviceorder/v1")
 }
 
 func testFormatHeader(t *testing.T) {

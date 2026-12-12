@@ -4,6 +4,14 @@ package test.deprecate;
 
 option deprecated = true;
 
+// Service - should be deprecated.
+service TestService {
+  option deprecated = true;
+  rpc GetMessage(OuterMessage) returns (OuterMessage) {
+    option deprecated = true;
+  }
+}
+
 // Outer message - should be deprecated.
 message OuterMessage {
   option deprecated = true;
@@ -28,12 +36,4 @@ enum TopLevelEnum {
   option deprecated = true;
   TOP_LEVEL_ENUM_UNSPECIFIED = 0;
   TOP_LEVEL_ENUM_VALUE = 1;
-}
-
-// Service - should be deprecated.
-service TestService {
-  option deprecated = true;
-  rpc GetMessage(OuterMessage) returns (OuterMessage) {
-    option deprecated = true;
-  }
 }
